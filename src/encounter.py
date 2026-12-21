@@ -198,15 +198,6 @@ PX_POOLS = {
     },
 }
 
-# def random_code(patient_class, rng, x_pool):
-#     out = np.empty(len(patient_class), dtype=object)
-#     for cls, pool in x_pool.items():
-#         mask = patient_class == cls
-#         codes = list(pool)
-#         p = np.array(list(pool.values()), dtype=float)
-#         out[mask] = rng.choice(codes, size=mask.sum(), p=p / p.sum())
-#     return out
-
 def random_code(patient_class, rng, x_pool):
     # out = np.empty(len(patient_class), dtype=object)
     codes = list(x_pool[patient_class].keys())
@@ -225,43 +216,5 @@ department_results = Counter(
     for i in range(10_000)
 )
 
-# Dates
-start = np.datetime64("2026-01-01")
-end = np.datetime64("2026-12-31")
 
-# n_days = (end - start).astype(int) + 1  # +1 makes end inclusive
-# offsets = rng.integers(0, n_days, size=10)
-# dates = start + offsets.astype("timedelta64[D]")
-
-# print(dates)
 # for _ in range(10):
-#     admission_date = generate_rnd_date_in_range(rng, start, end)
-#     print(f"Admission: {admission_date}")
-
-# primary_code = random_code(patient_class, rng, PX_POOLS)
-
-# print(encounter_results)
-# print(department_    for cls, pool in x_pool.items():
-for _ in range(10):
-    encounter_type = generate_weighted_rnd(rng, encounter_type_weights)
-    department = generate_department(rng, encounter_type)
-    provider = generate_provider(department)
-    admission_date = generate_rnd_date_in_range(rng, start, end)
-    encounter_id = uuid.uuid4()
-    patient_id = uuid.uuid4()
-    diagnosis_code = random_code(encounter_type.name, rng, DX_POOLS)[0]
-    procedure_code = random_code(encounter_type.name, rng, PX_POOLS)[0]
-    total_charge = round(rng.uniform(100.0, 10000.0), 2)
-
-    encounter = Encounter(
-        encounter_id=encounter_id,
-        patient_id=patient_id,
-        encounter_type=encounter_type,
-        admission_date=admission_date,
-        diagnosis_code=diagnosis_code,
-        procedure_code=procedure_code,
-        total_charge=total_charge,
-        provider=provider
-    )
-
-    print(encounter)
